@@ -1,0 +1,16 @@
+# systemd service for the backend on VM2 (bscs25061-api).
+# Install: sudo cp config/bscs25061-api.service /etc/systemd/system/
+[Unit]
+Description=Society Portal API (gunicorn)
+After=network-online.target mysql.service
+Wants=network-online.target
+
+[Service]
+User=abdullah
+WorkingDirectory=/home/abdullah/CN-Project1-BSCS25061/backend
+# Listen only on the lab IP, not 0.0.0.0. Secrets are read from .env by the app.
+ExecStart=/home/abdullah/CN-Project1-BSCS25061/backend/venv/bin/gunicorn --workers 2 --bind 192.168.61.20:8000 --access-logfile - app:app
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
